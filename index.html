@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ahmad B2" />
+  <title>Ahmad B2 — دفتر الألمانية</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --card-2: #162033;
+      --input-bg: #0b1220;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --blue: #0ea5e9;
+      --danger: #7f1d1d;
+      --danger-text: #fecaca;
+      --border: rgba(148, 163, 184, 0.16);
+      --font-scale: 1;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --input-bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #16a34a;
+      --blue: #0284c7;
+      --danger: #fee2e2;
+      --danger-text: #991b1b;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 12px 76px;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-label {
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .mobile-only {
+      display: flex;
+    }
+
+    .mobile-tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-tab-chip {
+      padding: 8px 6px;
+      min-height: 38px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-weight: 700;
+    }
+
+    .mobile-tab-chip.active {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: var(--blue);
+      color: #38bdf8;
+    }
+
+    .desktop-sidebar {
+      display: none;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: right;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .nav-item-btn.active {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: var(--blue);
+      color: var(--text);
+    }
+
+    .nav-count {
+      background: var(--input-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    select, input, textarea, button {
+      font-family: inherit;
+      font-size: 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      outline: none;
+    }
+
+    select {
+      min-height: 48px;
+      padding: 10px 14px;
+      line-height: 1.35;
+      touch-action: manipulation;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      padding: 11px 13px;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--blue);
+    }
+
+    .room-box {
+      margin-bottom: 12px;
+    }
+
+    .room-input {
+      direction: ltr;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .btn-row:last-child {
+      margin-bottom: 0;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 9px 14px;
+      min-height: 42px;
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 600;
+      border: 1px solid var(--border);
+      touch-action: manipulation;
+    }
+
+    button:hover {
+      filter: brightness(1.06);
+    }
+
+    button.auto-on {
+      background: rgba(14, 165, 233, 0.18);
+      color: #38bdf8;
+      border-color: rgba(14, 165, 233, 0.45);
+    }
+
+    button.primary-green {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    button.print-btn {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    button.speak-btn {
+      background: rgba(14, 165, 233, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      padding: 5px 11px;
+      min-height: 34px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 9px;
+    }
+
+    button.speak-btn:active {
+      transform: scale(0.97);
+    }
+
+    button.del-btn {
+      background: var(--danger);
+      color: var(--danger-text);
+      border: none;
+      padding: 5px 12px;
+      min-height: 34px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 9px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .card-actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .status-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .status-pill.warn {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .toggle-form-btn {
+      width: 100%;
+      margin-bottom: 10px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-weight: 700;
+    }
+
+    .form-panel {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-panel.collapsed-mobile {
+      display: none;
+    }
+
+    .save-panel {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .save-msg {
+      color: #34d399;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .de-field {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .search-box {
+      margin-bottom: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .list-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .compact-toggle-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+    }
+
+    .item-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 9px;
+    }
+
+    .item-card.compact-mode .card-details {
+      display: none;
+    }
+
+    .item-card.compact-mode.expanded .card-details {
+      display: block;
+    }
+
+    .card-header-clickable {
+      cursor: pointer;
+    }
+
+    .word-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .word-top-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .badge-type {
+      background: #1d4ed8;
+      color: #dbeafe;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .de-main {
+      direction: ltr;
+      text-align: left;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ar-main {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .example-de {
+      direction: ltr;
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .page-info {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .scroll-top-fab {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 50;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      display: none;
+    }
+
+    .scroll-top-fab.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tr-controls-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tr-result-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 6px;
+    }
+
+    .tr-alt-list {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .conj-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .conj-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      direction: ltr;
+    }
+
+    .pronoun {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .conj-form {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 860px) {
+      .app {
+        max-width: 1240px;
+        padding: 24px 24px 72px;
+      }
+
+      .mobile-only,
+      .mobile-tabs-bar,
+      .toggle-form-btn {
+        display: none !important;
+      }
+
+      .form-panel.collapsed-mobile {
+        display: flex !important;
+      }
+
+      .desktop-layout {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+
+      .desktop-sidebar {
+        display: block;
+        position: sticky;
+        top: 20px;
+      }
+
+      .box {
+        padding: 20px;
+        margin-bottom: 18px;
+      }
+
+      .section-title {
+        font-size: 1.45rem;
+      }
+
+      .form-panel {
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .item-card {
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+
+      .de-main {
+        font-size: 1.25rem;
+      }
+
+      .ar-main {
+        font-size: 1.08rem;
+      }
+
+      .conj-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    @media print {
+      .top-controls-box,
+      .desktop-sidebar,
+      .mobile-tabs-bar,
+      .toggle-form-btn,
+      .print-btn,
+      .del-btn,
+      .speak-btn,
+      .search-box,
+      .form-panel,
+      .pagination-bar,
+      .list-meta-bar,
+      .scroll-top-fab {
+        display: none !important;
+      }
+      .app,
+      .desktop-layout {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .box, .item-card {
+        border: 1px solid #ccc;
+        background: #fff;
+        color: #000;
+      }
+      .item-card.compact-mode .card-details {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="box top-controls-box">
+      <div class="mobile-tabs-bar" id="mobileQuickTabs">
+        <button type="button" class="mobile-tab-chip active" data-sec="words">الكلمات (<span id="mcnt-words">0</span>)</button>
+        <button type="button" class="mobile-tab-chip" data-sec="sentences">الجمل (<span id="mcnt-sentences">0</span>)</button>
+        <button type="button" class="mobile-tab-chip" data-sec="verbs">الأفعال (<span id="mcnt-verbs">0</span>)</button>
+        <button type="button" class="mobile-tab-chip" data-sec="conjugator">المصرّف</button>
+        <button type="button" class="mobile-tab-chip" data-sec="translator">المترجم</button>
+        <button type="button" class="mobile-tab-chip" data-sec="notes">ملاحظات (<span id="mcnt-notes">0</span>)</button>
+      </div>
+
+      <div class="room-box">
+        <input id="roomInput" class="room-input" type="text" placeholder="رمز الغرفة" />
+      </div>
+
+      <div class="btn-row">
+        <button id="syncBtn" type="button">مزامنة</button>
+        <button id="autoSyncToggleBtn" class="auto-on" type="button">تلقائي: مفعّل</button>
+        <span id="syncStatus" class="status-pill warn">محفوظ محلياً</span>
+      </div>
+
+      <div class="btn-row">
+        <button id="fontMinusBtn" type="button">خط -</button>
+        <button id="fontPlusBtn" type="button">خط +</button>
+        <button id="themeToggleBtn" type="button">الوضع: داكن</button>
+      </div>
+    </div>
+
+    <div class="desktop-layout">
+      <aside class="box desktop-sidebar" aria-label="الأقسام">
+        <div class="section-label" style="margin-bottom: 10px; display: block;">الأقسام</div>
+        <div class="nav-list" id="desktopNavList">
+          <button type="button" class="nav-item-btn active" data-sec="words">
+            <span>الكلمات (Wörter)</span>
+            <span class="nav-count" id="cnt-words">0</span>
+          </button>
+          <button type="button" class="nav-item-btn" data-sec="sentences">
+            <span>الجمل (Sätze)</span>
+            <span class="nav-count" id="cnt-sentences">0</span>
+          </button>
+          <button type="button" class="nav-item-btn" data-sec="verbs">
+            <span>الأفعال (Verben)</span>
+            <span class="nav-count" id="cnt-verbs">0</span>
+          </button>
+          <button type="button" class="nav-item-btn" data-sec="conjugator">
+            <span>مصرّف الأفعال (5 أزمنة)</span>
+            <span class="nav-count">5</span>
+          </button>
+          <button type="button" class="nav-item-btn" data-sec="translator">
+            <span>المترجم الذكي</span>
+            <span class="nav-count">DE/AR</span>
+          </button>
+          <button type="button" class="nav-item-btn" data-sec="notes">
+            <span>ملاحظات B2</span>
+            <span class="nav-count" id="cnt-notes">0</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="box" id="workspaceBox">
+        <div class="section-header">
+          <h2 class="section-title" id="sectionTitle">الكلمات والمصطلحات (Wörter)</h2>
+          <button class="print-btn" id="printSectionBtn" type="button">طباعة هذا القسم</button>
+        </div>
+
+        <div id="sectionContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="scrollTopFab" class="scroll-top-fab">↑ للأعلى</button>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://kydyxaagqskzjciikowo.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_KOYvxR0-neiO8YdCRfWzrA_UzMmn1uN";
+      const TABLE_NAME = "b2_state";
+
+      const DEFAULT_ROOM = "ahmad-b2-room-9398";
+      const LOCAL_PREFIX = "ahmad_b2_exact_v1_";
+
+      let currentSection = "words";
+      let searchTerm = "";
+      let currentPage = 1;
+      const PAGE_SIZE_MOBILE = 12;
+      const PAGE_SIZE_DESKTOP = 30;
+      let compactMobileCards = true;
+      let mobileFormOpen = false;
+      let expandedIds = new Set();
+
+      let fontScale = Number(localStorage.getItem("ahmad_b2_font_scale") || "1");
+      let theme = localStorage.getItem("ahmad_b2_theme") || "dark";
+      let autoCloudSync = localStorage.getItem("ahmad_b2_auto_cloud") !== "false";
+      let syncTimer = null;
+      let syncInFlight = false;
+      let pendingSyncAfterFlight = false;
+      let translateAbort = null;
+
+      let lastTranslated = {
+        pair: "de|ar",
+        source: "",
+        translated: "",
+        alternatives: [],
+        suggestedSection: "words"
+      };
+
+      function isMobileView() {
+        return window.innerWidth < 860;
+      }
+
+      function getPageSize() {
+        return isMobileView() ? PAGE_SIZE_MOBILE : PAGE_SIZE_DESKTOP;
+      }
+
+      function isUserActivelyTyping() {
+        const active = document.activeElement;
+        if (!active) return false;
+        const tag = active.tagName;
+        if (tag !== "INPUT" && tag !== "TEXTAREA") return false;
+        if (active.id === "roomInput") return false;
+        return true;
+      }
+
+      function setupPwa() {
+        try {
+          const manifestData = {
+            name: "Ahmad B2 — دفتر الألمانية",
+            short_name: "Ahmad B2",
+            lang: "ar",
+            dir: "rtl",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#070b14",
+            theme_color: "#070b14",
+            icons: [
+              {
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230f172a'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='sans-serif' font-size='72' font-weight='bold' fill='%2338bdf8'%3EB2%3C/text%3E%3C/svg%3E",
+                sizes: "192x192",
+                type: "image/svg+xml"
+              }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+          const manifestUrl = URL.createObjectURL(blob);
+          const link = document.createElement("link");
+          link.rel = "manifest";
+          link.href = manifestUrl;
+          document.head.appendChild(link);
+
+          if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+            const swCode = `
+              self.addEventListener("install", () => self.skipWaiting());
+              self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+              self.addEventListener("fetch", (event) => {
+                if (event.request.method !== "GET") return;
+                event.respondWith(
+                  fetch(event.request).catch(() => caches.match(event.request))
+                );
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: "application/javascript" });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(function () {});
+          }
+        } catch (_) {}
+      }
+
+      function speakGerman(text) {
+        const clean = String(text || "").trim();
+        if (!clean || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(clean);
+          utter.lang = "de-DE";
+          utter.rate = 0.94;
+          const voices = window.speechSynthesis.getVoices();
+          const deVoice = voices.find(function (v) {
+            return v.lang && v.lang.toLowerCase().startsWith("de");
+          });
+          if (deVoice) utter.voice = deVoice;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = function () {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
+      function applyThemeAndFont() {
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.setProperty("--font-scale", String(fontScale));
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute("content", theme === "dark" ? "#070b14" : "#f1f5f9");
+        }
+        const themeBtn = document.getElementById("themeToggleBtn");
+        if (themeBtn) {
+          themeBtn.textContent = theme === "dark" ? "الوضع: داكن" : "الوضع: فاتح";
+        }
+        const autoBtn = document.getElementById("autoSyncToggleBtn");
+        if (autoBtn) {
+          autoBtn.textContent = autoCloudSync ? "تلقائي: مفعّل" : "تلقائي: متوقف";
+          autoBtn.className = autoCloudSync ? "auto-on" : "";
+        }
+      }
+
+      function syncNavigationUI() {
+        document.querySelectorAll("#desktopNavList .nav-item-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.sec === currentSection);
+        });
+        document.querySelectorAll("#mobileQuickTabs .mobile-tab-chip").forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.sec === currentSection);
+        });
+        const st = loadLocal(getRoom());
+        const setCnt = function (id, val) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(val);
+        };
+        setCnt("cnt-words", (st.words || []).length);
+        setCnt("cnt-sentences", (st.sentences || []).length);
+        setCnt("cnt-verbs", (st.verbs || []).length);
+        setCnt("cnt-notes", (st.notes || []).length);
+        setCnt("mcnt-words", (st.words || []).length);
+        setCnt("mcnt-sentences", (st.sentences || []).length);
+        setCnt("mcnt-verbs", (st.verbs || []).length);
+        setCnt("mcnt-notes", (st.notes || []).length);
+      }
+
+      function selectSection(sec) {
+        currentSection = sec;
+        searchTerm = "";
+        currentPage = 1;
+        syncNavigationUI();
+        renderSection();
+      }
+
+      function getRoom() {
+        const el = document.getElementById("roomInput");
+        const val = el ? el.value.trim() : "";
+        return val || DEFAULT_ROOM;
+      }
+
+      function emptyState(room) {
+        return {
+          room_code: room,
+          updated_at: 0,
+          words: [],
+          sentences: [],
+          verbs: [],
+          notes: []
+        };
+      }
+
+      function loadLocal(room) {
+        try {
+          const raw = localStorage.getItem(LOCAL_PREFIX + room);
+          if (!raw) return emptyState(room);
+          const p = JSON.parse(raw);
+          return {
+            room_code: room,
+            updated_at: Number(p.updated_at || 0),
+            words: Array.isArray(p.words) ? p.words : [],
+            sentences: Array.isArray(p.sentences) ? p.sentences : [],
+            verbs: Array.isArray(p.verbs) ? p.verbs : [],
+            notes: Array.isArray(p.notes) ? p.notes : []
+          };
+        } catch (_) {
+          return emptyState(room);
+        }
+      }
+
+      function saveLocal(state) {
+        const room = getRoom();
+        const clean = {
+          room_code: room,
+          updated_at: Number(state.updated_at || Date.now()),
+          words: Array.isArray(state.words) ? state.words : [],
+          sentences: Array.isArray(state.sentences) ? state.sentences : [],
+          verbs: Array.isArray(state.verbs) ? state.verbs : [],
+          notes: Array.isArray(state.notes) ? state.notes : []
+        };
+        localStorage.setItem(LOCAL_PREFIX + room, JSON.stringify(clean));
+        syncNavigationUI();
+        return clean;
+      }
+
+      function setStatus(text, isWarn) {
+        const el = document.getElementById("syncStatus");
+        if (!el) return;
+        el.textContent = text;
+        el.className = isWarn ? "status-pill warn" : "status-pill";
+      }
+
+      async function pullSupabase(room) {
+        const url = `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?room_code=eq.${encodeURIComponent(room)}&select=*`;
+        const res = await fetch(url, {
+          method: "GET",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error("Pull failed: " + res.status);
+        const rows = await res.json();
+        return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+      }
+
+      async function pushSupabase(state) {
+        const url = `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?on_conflict=room_code`;
+        const payload = {
+          room_code: state.room_code,
+          updated_at: Number(state.updated_at || Date.now()),
+          words: state.words || [],
+          sentences: state.sentences || [],
+          verbs: state.verbs || [],
+          notes: state.notes || []
+        };
+        const res = await fetch(url, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=representation"
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Push failed: " + res.status);
+        const rows = await res.json();
+        return Array.isArray(rows) && rows.length > 0 ? rows[0] : payload;
+      }
+
+      async function runSync(pushOnly) {
+        if (syncInFlight) {
+          pendingSyncAfterFlight = true;
+          return;
+        }
+        syncInFlight = true;
+        const room = getRoom();
+        localStorage.setItem("ahmad_b2_room_exact", room);
+        let local = loadLocal(room);
+        setStatus("جاري المزامنة...", true);
+
+        try {
+          if (pushOnly && local.updated_at > 0) {
+            const pushed = await pushSupabase(local);
+            local = saveLocal(pushed);
+            if (!isUserActivelyTyping()) {
+              renderSection();
+            }
+            setStatus("تمت المزامنة", false);
+            return;
+          }
+
+          const remote = await pullSupabase(room);
+          if (!remote) {
+            if (local.updated_at > 0) {
+              const pushed = await pushSupabase(local);
+              local = saveLocal(pushed);
+            }
+            if (!isUserActivelyTyping()) {
+              renderSection();
+            }
+            setStatus("تمت المزامنة", false);
+            return;
+          }
+
+          const rTs = Number(remote.updated_at || 0);
+          const lTs = Number(local.updated_at || 0);
+          let dataChanged = false;
+
+          if (rTs > lTs) {
+            local = saveLocal(remote);
+            dataChanged = true;
+          } else if (lTs > rTs) {
+            const pushed = await pushSupabase(local);
+            local = saveLocal(pushed);
+          } else {
+            local = saveLocal(remote);
+          }
+
+          if (dataChanged && !isUserActivelyTyping()) {
+            renderSection();
+          } else {
+            syncNavigationUI();
+          }
+          setStatus("تمت المزامنة", false);
+        } catch (_) {
+          if (!isUserActivelyTyping()) {
+            renderSection();
+          }
+          setStatus("محفوظ محلياً", true);
+        } finally {
+          syncInFlight = false;
+          if (pendingSyncAfterFlight) {
+            pendingSyncAfterFlight = false;
+            if (autoCloudSync) {
+              runSync(false);
+            }
+          }
+        }
+      }
+
+      function queueSync() {
+        clearTimeout(syncTimer);
+        setStatus("محفوظ محلياً", true);
+        if (!autoCloudSync) return;
+        syncTimer = setTimeout(function () {
+          runSync(true);
+        }, 500);
+      }
+
+      function attachCleanPaste(container) {
+        if (!container) return;
+        container.querySelectorAll("input[type='text'], textarea").forEach(function (field) {
+          if (field.dataset.cleanPasteAttached === "1") return;
+          field.dataset.cleanPasteAttached = "1";
+          field.addEventListener("paste", function (e) {
+            if (!e.clipboardData) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const pasted = (e.clipboardData.getData("text/plain") || "").replace(/\r\n/g, "\n");
+            const start = typeof field.selectionStart === "number" ? field.selectionStart : field.value.length;
+            const end = typeof field.selectionEnd === "number" ? field.selectionEnd : field.value.length;
+            const currentVal = field.value;
+            const nextVal = (start === 0 && end === currentVal.length)
+              ? pasted.trim()
+              : currentVal.slice(0, start) + pasted + currentVal.slice(end);
+            field.value = nextVal;
+            const cursor = (start === 0 && end === currentVal.length) ? nextVal.length : start + pasted.length;
+            try {
+              field.setSelectionRange(cursor, cursor);
+            } catch (_) {}
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+          });
+        });
+      }
+
+      function detectCategory(deText, arText) {
+        const de = (deText || "").trim();
+        const words = de.split(/\s+/).filter(Boolean);
+        if (words.length >= 4 || /[.!?؟،,]/.test(de)) {
+          return "sentences";
+        }
+        const lower = de.toLowerCase().replace(/^sich\s+/, "");
+        if (words.length <= 2 && /^[a-zäöüß]+(en|eln|ern)$/.test(lower) && !/^(der|die|das|ein|eine)\s+/i.test(de)) {
+          return "verbs";
+        }
+        return "words";
+      }
+
+      async function translateSmart(text, pair) {
+        const clean = (text || "").trim();
+        if (!clean) return null;
+
+        if (translateAbort) {
+          try { translateAbort.abort(); } catch (_) {}
+        }
+        translateAbort = new AbortController();
+        const signal = translateAbort.signal;
+
+        const parts = pair.split("|");
+        const sl = parts[0];
+        const tl = parts[1];
+
+        try {
+          const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&dt=bd&q=${encodeURIComponent(clean)}`;
+          const res = await fetch(gUrl, { signal: signal });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && Array.isArray(data[0])) {
+              const mainTranslation = data[0]
+                .map(function (seg) { return Array.isArray(seg) ? (seg[0] || "") : ""; })
+                .join("")
+                .trim();
+
+              const alts = [];
+              if (Array.isArray(data[1])) {
+                data[1].forEach(function (group) {
+                  if (Array.isArray(group) && Array.isArray(group[1])) {
+                    group[1].slice(0, 4).forEach(function (w) {
+                      if (w && w !== mainTranslation && !alts.includes(w)) {
+                        alts.push(w);
+                      }
+                    });
+                  }
+                });
+              }
+
+              if (mainTranslation) {
+                return { translated: mainTranslation, alternatives: alts.slice(0, 6) };
+              }
+            }
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return null;
+        }
+
+        try {
+          const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${encodeURIComponent(pair)}`;
+          const res = await fetch(mmUrl, { signal: signal });
+          const data = await res.json();
+          const txt = (data && data.responseData && data.responseData.translatedText || "").trim();
+          const alts = [];
+          if (data && Array.isArray(data.matches)) {
+            data.matches.forEach(function (m) {
+              const t = (m && m.translation || "").trim();
+              if (t && t !== txt && !alts.includes(t)) alts.push(t);
+            });
+          }
+          if (txt) {
+            return { translated: txt, alternatives: alts.slice(0, 5) };
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return null;
+        }
+
+        return null;
+      }
+
+      function conjugateVerb(infinitive, tense) {
+        const v = (infinitive || "").trim().toLowerCase().replace(/^sich\s+/, "");
+        if (!v) return [];
+
+        const stem = v.endsWith("en") ? v.slice(0, -2) : (v.endsWith("n") ? v.slice(0, -1) : v);
+        const needsE = /(t|d|chn|fn|gn|mn)$/.test(stem);
+        const sEnding = /(s|ß|z|x)$/.test(stem) ? "t" : (needsE ? "est" : "st");
+        const tEnding = needsE ? "et" : "t";
+
+        if (tense === "Präsens") {
+          return [
+            ["ich", stem + "e"],
+            ["du", stem + sEnding],
+            ["er/sie/es", stem + tEnding],
+            ["wir", v],
+            ["ihr", stem + tEnding],
+            ["sie/Sie", v]
+          ];
+        }
+
+        if (tense === "Präteritum") {
+          const pStem = stem + (needsE ? "et" : "t");
+          return [
+            ["ich", pStem + "e"],
+            ["du", pStem + "est"],
+            ["er/sie/es", pStem + "e"],
+            ["wir", pStem + "en"],
+            ["ihr", pStem + "et"],
+            ["sie/Sie", pStem + "en"]
+          ];
+        }
+
+        if (tense === "Perfekt") {
+          const aux = /^(gehen|fahren|kommen|laufen|fliegen|reisen|fallen|wachsen|sterben|werden|bleiben|passieren)/.test(v) ? "ist" : "hat";
+          const part = /^(be|ge|er|ver|zer|ent|emp|miss)/.test(stem) ? stem + tEnding : "ge" + stem + tEnding;
+          return [
+            ["ich", (aux === "ist" ? "bin" : "habe") + " " + part],
+            ["du", (aux === "ist" ? "bist" : "hast") + " " + part],
+            ["er/sie/es", aux + " " + part],
+            ["wir", (aux === "ist" ? "sind" : "haben") + " " + part],
+            ["ihr", (aux === "ist" ? "seid" : "habt") + " " + part],
+            ["sie/Sie", (aux === "ist" ? "sind" : "haben") + " " + part]
+          ];
+        }
+
+        if (tense === "Plusquamperfekt") {
+          const isBewegung = /^(gehen|fahren|kommen|laufen|fliegen|reisen|fallen|wachsen|sterben|werden|bleiben|passieren)/.test(v);
+          const part = /^(be|ge|er|ver|zer|ent|emp|miss)/.test(stem) ? stem + tEnding : "ge" + stem + tEnding;
+          return [
+            ["ich", (isBewegung ? "war" : "hatte") + " " + part],
+            ["du", (isBewegung ? "warst" : "hattest") + " " + part],
+            ["er/sie/es", (isBewegung ? "war" : "hatte") + " " + part],
+            ["wir", (isBewegung ? "waren" : "hatten") + " " + part],
+            ["ihr", (isBewegung ? "wart" : "hattet") + " " + part],
+            ["sie/Sie", (isBewegung ? "waren" : "hatten") + " " + part]
+          ];
+        }
+
+        return [
+          ["ich", "werde " + v],
+          ["du", "wirst " + v],
+          ["er/sie/es", "wird " + v],
+          ["wir", "werden " + v],
+          ["ihr", "werdet " + v],
+          ["sie/Sie", "werden " + v]
+        ];
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function addRecord(arrayKey, record) {
+        const room = getRoom();
+        const st = loadLocal(room);
+        st[arrayKey] = Array.isArray(st[arrayKey]) ? st[arrayKey] : [];
+        st[arrayKey].unshift(record);
+        st.updated_at = Date.now();
+        saveLocal(st);
+        currentPage = 1;
+        renderSection();
+        queueSync();
+      }
+
+      function removeRecord(arrayKey, id) {
+        const room = getRoom();
+        const st = loadLocal(room);
+        st[arrayKey] = (st[arrayKey] || []).filter(function (x) {
+          return x.id !== id;
+        });
+        st.updated_at = Date.now();
+        saveLocal(st);
+        renderSection();
+        queueSync();
+      }
+
+      function renderSaveToSectionBox(container, pair, sourceText, translatedText) {
+        const isArToDe = pair === "ar|de";
+        const defaultDe = isArToDe ? translatedText : sourceText;
+        const defaultAr = isArToDe ? sourceText : translatedText;
+        const autoSec = detectCategory(defaultDe, defaultAr);
+
+        container.innerHTML = `
+          <div class="save-panel">
+            <div class="section-label">إضافة ذكية — اختر القسم لحفظ النتيجة:</div>
+            <div class="btn-row" id="smartCatChips">
+              <button type="button" class="mobile-tab-chip ${autoSec === "words" ? "active" : ""}" data-cat="words">الكلمات</button>
+              <button type="button" class="mobile-tab-chip ${autoSec === "sentences" ? "active" : ""}" data-cat="sentences">الجمل</button>
+              <button type="button" class="mobile-tab-chip ${autoSec === "verbs" ? "active" : ""}" data-cat="verbs">الأفعال</button>
+              <button type="button" class="mobile-tab-chip ${autoSec === "notes" ? "active" : ""}" data-cat="notes">ملاحظات</button>
+            </div>
+            <select id="trTargetSection">
+              <option value="words" ${autoSec === "words" ? "selected" : ""}>الكلمات (Wörter)</option>
+              <option value="sentences" ${autoSec === "sentences" ? "selected" : ""}>الجمل (Sätze)</option>
+              <option value="verbs" ${autoSec === "verbs" ? "selected" : ""}>الأفعال (Verben)</option>
+              <option value="notes" ${autoSec === "notes" ? "selected" : ""}>ملاحظات B2</option>
+            </select>
+            <div id="trTargetFields"></div>
+            <button id="trSaveBtn" class="primary-green" type="button">+ حفظ في القسم المحدد</button>
+            <div id="trSaveMsg" class="save-msg"></div>
+          </div>
+        `;
+
+        const targetSelect = container.querySelector("#trTargetSection");
+        const fieldsBox = container.querySelector("#trTargetFields");
+        const saveMsg = container.querySelector("#trSaveMsg");
+        const chips = container.querySelectorAll("#smartCatChips .mobile-tab-chip");
+
+        const syncSmartCatUI = function (sec) {
+          targetSelect.value = sec;
+          chips.forEach(function (c) {
+            c.classList.toggle("active", c.dataset.cat === sec);
+          });
+        };
+
+        const renderFields = function () {
+          saveMsg.textContent = "";
+          const sec = targetSelect.value;
+          syncSmartCatUI(sec);
+          if (sec === "words") {
+            fieldsBox.innerHTML = `
+              <input id="saveWDe" class="de-field" type="text" value="${esc(defaultDe)}" placeholder="الكلمة بالألمانية" />
+              <input id="saveWType" class="de-field" type="text" placeholder="الجمع أو النوع (اختياري)" />
+              <input id="saveWAr" type="text" value="${esc(defaultAr)}" placeholder="المعنى بالعربية" />
+              <input id="saveWEx" class="de-field" type="text" placeholder="مثال قصير بالألمانية (اختياري)" />
+            `;
+          } else if (sec === "sentences") {
+            fieldsBox.innerHTML = `
+              <textarea id="saveSDe" class="de-field" rows="2" placeholder="الجملة بالألمانية">${esc(defaultDe)}</textarea>
+              <textarea id="saveSAr" rows="2" placeholder="الترجمة بالعربية">${esc(defaultAr)}</textarea>
+            `;
+          } else if (sec === "verbs") {
+            const infGuess = defaultDe.trim().toLowerCase().replace(/^sich\s+/, "");
+            const pratGuess = conjugateVerb(infGuess, "Präteritum")[0];
+            const perfGuess = conjugateVerb(infGuess, "Perfekt")[2];
+            fieldsBox.innerHTML = `
+              <input id="saveVInf" class="de-field" type="text" value="${esc(defaultDe)}" placeholder="المصدر (Infinitiv)" />
+              <input id="saveVPrat" class="de-field" type="text" value="${esc(pratGuess ? pratGuess[1] : "")}" placeholder="Präteritum (اختياري)" />
+              <input id="saveVPerf" class="de-field" type="text" value="${esc(perfGuess ? perfGuess[1] : "")}" placeholder="Perfekt (اختياري)" />
+              <input id="saveVAr" type="text" value="${esc(defaultAr)}" placeholder="المعنى بالعربية" />
+            `;
+          } else {
+            fieldsBox.innerHTML = `
+              <input id="saveNTitle" type="text" value="${esc(defaultAr || defaultDe)}" placeholder="عنوان الملاحظة" />
+              <textarea id="saveNBody" rows="3" placeholder="تفاصيل الملاحظة">${esc(defaultDe && defaultAr ? defaultDe + "\n" + defaultAr : (defaultDe || defaultAr))}</textarea>
+            `;
+          }
+          attachCleanPaste(fieldsBox);
+        };
+
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            targetSelect.value = chip.dataset.cat;
+            renderFields();
+          });
+        });
+
+        targetSelect.addEventListener("change", renderFields);
+        renderFields();
+
+        container.querySelector("#trSaveBtn").addEventListener("click", function () {
+          const sec = targetSelect.value;
+          const id = String(Date.now());
+          if (sec === "words") {
+            const de = container.querySelector("#saveWDe").value.trim();
+            const type = container.querySelector("#saveWType").value.trim();
+            const ar = container.querySelector("#saveWAr").value.trim();
+            const example = container.querySelector("#saveWEx").value.trim();
+            if (!de || !ar) return;
+            addRecord("words", { id, de, type, ar, example });
+            saveMsg.textContent = "تمت الإضافة إلى الكلمات (Wörter).";
+          } else if (sec === "sentences") {
+            const de = container.querySelector("#saveSDe").value.trim();
+            const ar = container.querySelector("#saveSAr").value.trim();
+            if (!de || !ar) return;
+            addRecord("sentences", { id, de, ar });
+            saveMsg.textContent = "تمت الإضافة إلى الجمل (Sätze).";
+          } else if (sec === "verbs") {
+            const inf = container.querySelector("#saveVInf").value.trim();
+            const prat = container.querySelector("#saveVPrat").value.trim();
+            const perf = container.querySelector("#saveVPerf").value.trim();
+            const ar = container.querySelector("#saveVAr").value.trim();
+            if (!inf || !ar) return;
+            addRecord("verbs", { id, inf, prat, perf, ar });
+            saveMsg.textContent = "تمت الإضافة إلى الأفعال (Verben).";
+          } else {
+            const title = container.querySelector("#saveNTitle").value.trim();
+            const body = container.querySelector("#saveNBody").value.trim();
+            if (!title || !body) return;
+            addRecord("notes", { id, title, body });
+            saveMsg.textContent = "تمت الإضافة إلى ملاحظات B2.";
+          }
+        });
+      }
+
+      function renderPaginationControls(totalItems, pageSize) {
+        const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (totalPages <= 1) return "";
+        return `
+          <div class="pagination-bar">
+            <button type="button" id="prevPageBtn" ${currentPage <= 1 ? "disabled" : ""}>السابق</button>
+            <span class="page-info">صفحة ${currentPage} من ${totalPages} (${totalItems})</span>
+            <button type="button" id="nextPageBtn" ${currentPage >= totalPages ? "disabled" : ""}>التالي</button>
+          </div>
+        `;
+      }
+
+      function bindPaginationAndAudio(container, totalItems, pageSize) {
+        const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+        const prevBtn = container.querySelector("#prevPageBtn");
+        const nextBtn = container.querySelector("#nextPageBtn");
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function () {
+            if (currentPage > 1) {
+              currentPage--;
+              renderSection();
+              document.getElementById("workspaceBox").scrollIntoView({ behavior: "smooth" });
+            }
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            if (currentPage < totalPages) {
+              currentPage++;
+              renderSection();
+              document.getElementById("workspaceBox").scrollIntoView({ behavior: "smooth" });
+            }
+          });
+        }
+
+        container.querySelectorAll("[data-speak]").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            speakGerman(btn.dataset.speak);
+          });
+        });
+
+        container.querySelectorAll("[data-toggle-card]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            const id = el.dataset.toggleCard;
+            if (expandedIds.has(id)) {
+              expandedIds.delete(id);
+            } else {
+              expandedIds.add(id);
+            }
+            const card = el.closest(".item-card");
+            if (card) card.classList.toggle("expanded", expandedIds.has(id));
+          });
+        });
+
+        const toggleFormBtn = container.querySelector("#toggleMobileFormBtn");
+        if (toggleFormBtn) {
+          toggleFormBtn.addEventListener("click", function () {
+            mobileFormOpen = !mobileFormOpen;
+            const panel = container.querySelector(".form-panel");
+            if (panel) panel.classList.toggle("collapsed-mobile", !mobileFormOpen);
+            toggleFormBtn.textContent = mobileFormOpen ? "− إخفاء نموذج الإضافة" : "+ إضافة عنصر جديد";
+          });
+        }
+
+        const toggleCompactBtn = container.querySelector("#toggleCompactBtn");
+        if (toggleCompactBtn) {
+          toggleCompactBtn.addEventListener("click", function () {
+            compactMobileCards = !compactMobileCards;
+            renderSection();
+          });
+        }
+      }
+
+      function renderSection() {
+        syncNavigationUI();
+        const titleEl = document.getElementById("sectionTitle");
+        const contentEl = document.getElementById("sectionContent");
+        const st = loadLocal(getRoom());
+        const q = searchTerm.trim().toLowerCase();
+        const pageSize = getPageSize();
+        const mobile = isMobileView();
+        const useCompact = mobile && compactMobileCards;
+
+        if (currentSection === "words") {
+          titleEl.textContent = "الكلمات والمصطلحات (Wörter)";
+          const filtered = (st.words || []).filter(function (item) {
+            return !q || JSON.stringify(item).toLowerCase().includes(q);
+          });
+          const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+          if (currentPage > totalPages) currentPage = totalPages;
+          const startIdx = (currentPage - 1) * pageSize;
+          const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+          contentEl.innerHTML = `
+            <button type="button" id="toggleMobileFormBtn" class="toggle-form-btn">${mobileFormOpen ? "− إخفاء نموذج الإضافة" : "+ إضافة كلمة جديدة"}</button>
+            <div class="form-panel ${mobile && !mobileFormOpen ? "collapsed-mobile" : ""}">
+              <input id="wDe" class="de-field" type="text" placeholder="(مثال: die Voraussetzung) الكلمة بالألمانية" />
+              <input id="wType" class="de-field" type="text" placeholder="الجمع أو النوع (مثال: -en, Feminin)" />
+              <input id="wAr" type="text" placeholder="المعنى بالعربية" />
+              <input id="wEx" class="de-field" type="text" placeholder="مثال قصير بالألمانية" />
+              <button id="addWordBtn" class="primary-green" type="button">+ إضافة كلمة</button>
+            </div>
+            <div class="search-box">
+              <input id="secSearch" type="text" value="${esc(searchTerm)}" placeholder="ابحث في الكلمات (${(st.words || []).length})..." />
+            </div>
+            ${filtered.length ? `
+              <div class="list-meta-bar">
+                <span>المعروض: ${pageItems.length} من ${filtered.length}</span>
+                ${mobile ? `<button type="button" id="toggleCompactBtn" class="compact-toggle-btn">${compactMobileCards ? "عرض التفاصيل" : "عرض مختصر"}</button>` : ""}
+              </div>
+            ` : ""}
+            ${pageItems.length ? pageItems.map(function (item) {
+              const isExp = expandedIds.has(item.id);
+              return `
+                <div class="item-card ${useCompact ? "compact-mode" : ""} ${isExp ? "expanded" : ""}">
+                  <div class="word-top card-header-clickable" data-toggle-card="${esc(item.id)}">
+                    <div class="word-top-left">
+                      ${item.type ? `<span class="badge-type">${esc(item.type)}</span>` : ""}
+                      <span class="de-main">${esc(item.de)}</span>
+                    </div>
+                    <button type="button" class="speak-btn" data-speak="${esc(item.de)}" title="نطق الكلمة">🔊 نطق</button>
+                  </div>
+                  <div class="ar-main">${esc(item.ar)}</div>
+                  <div class="card-details">
+                    ${item.example ? `<div class="example-de">${esc(item.example)}</div>` : ""}
+                    <div class="card-actions">
+                      <div class="card-actions-left">
+                        ${item.example ? `<button type="button" class="speak-btn" data-speak="${esc(item.example)}">🔊 نطق المثال</button>` : ""}
+                      </div>
+                      <button class="del-btn" data-del="${esc(item.id)}" type="button">حذف</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("") : `<div class="small-note">لا توجد كلمات مطابقة.</div>`}
+            ${renderPaginationControls(filtered.length, pageSize)}
+          `;
+
+          document.getElementById("addWordBtn").addEventListener("click", function () {
+            const de = document.getElementById("wDe").value.trim();
+            const type = document.getElementById("wType").value.trim();
+            const ar = document.getElementById("wAr").value.trim();
+            const example = document.getElementById("wEx").value.trim();
+            if (!de || !ar) return;
+            addRecord("words", { id: String(Date.now()), de, type, ar, example });
+          });
+
+          contentEl.querySelectorAll("[data-del]").forEach(function (btn) {
+            btn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              removeRecord("words", btn.dataset.del);
+            });
+          });
+
+          bindPaginationAndAudio(contentEl, filtered.length, pageSize);
+        } else if (currentSection === "sentences") {
+          titleEl.textContent = "الجمل والعبارات (Sätze)";
+          const filtered = (st.sentences || []).filter(function (item) {
+            return !q || JSON.stringify(item).toLowerCase().includes(q);
+          });
+          const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+          if (currentPage > totalPages) currentPage = totalPages;
+          const startIdx = (currentPage - 1) * pageSize;
+          const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+          contentEl.innerHTML = `
+            <button type="button" id="toggleMobileFormBtn" class="toggle-form-btn">${mobileFormOpen ? "− إخفاء نموذج الإضافة" : "+ إضافة جملة جديدة"}</button>
+            <div class="form-panel ${mobile && !mobileFormOpen ? "collapsed-mobile" : ""}">
+              <textarea id="sDe" class="de-field" rows="2" placeholder="الجملة بالألمانية"></textarea>
+              <textarea id="sAr" rows="2" placeholder="الترجمة بالعربية"></textarea>
+              <button id="addSentBtn" class="primary-green" type="button">+ إضافة جملة</button>
+            </div>
+            <div class="search-box">
+              <input id="secSearch" type="text" value="${esc(searchTerm)}" placeholder="ابحث في الجمل (${(st.sentences || []).length})..." />
+            </div>
+            ${filtered.length ? `
+              <div class="list-meta-bar">
+                <span>المعروض: ${pageItems.length} من ${filtered.length}</span>
+                ${mobile ? `<button type="button" id="toggleCompactBtn" class="compact-toggle-btn">${compactMobileCards ? "عرض التفاصيل" : "عرض مختصر"}</button>` : ""}
+              </div>
+            ` : ""}
+            ${pageItems.length ? pageItems.map(function (item) {
+              const isExp = expandedIds.has(item.id);
+              return `
+                <div class="item-card ${useCompact ? "compact-mode" : ""} ${isExp ? "expanded" : ""}">
+                  <div class="word-top card-header-clickable" data-toggle-card="${esc(item.id)}">
+                    <div class="de-main" style="flex: 1;">${esc(item.de)}</div>
+                    <button type="button" class="speak-btn" data-speak="${esc(item.de)}" title="نطق الجملة">🔊 نطق</button>
+                  </div>
+                  <div class="ar-main">${esc(item.ar)}</div>
+                  <div class="card-details">
+                    <div class="card-actions">
+                      <div class="card-actions-left"></div>
+                      <button class="del-btn" data-del="${esc(item.id)}" type="button">حذف</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("") : `<div class="small-note">لا توجد جمل مطابقة.</div>`}
+            ${renderPaginationControls(filtered.length, pageSize)}
+          `;
+
+          document.getElementById("addSentBtn").addEventListener("click", function () {
+            const de = document.getElementById("sDe").value.trim();
+            const ar = document.getElementById("sAr").value.trim();
+            if (!de || !ar) return;
+            addRecord("sentences", { id: String(Date.now()), de, ar });
+          });
+
+          contentEl.querySelectorAll("[data-del]").forEach(function (btn) {
+            btn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              removeRecord("sentences", btn.dataset.del);
+            });
+          });
+
+          bindPaginationAndAudio(contentEl, filtered.length, pageSize);
+        } else if (currentSection === "verbs") {
+          titleEl.textContent = "الأفعال (Verben)";
+          const filtered = (st.verbs || []).filter(function (item) {
+            return !q || JSON.stringify(item).toLowerCase().includes(q);
+          });
+          const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+          if (currentPage > totalPages) currentPage = totalPages;
+          const startIdx = (currentPage - 1) * pageSize;
+          const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+          contentEl.innerHTML = `
+            <button type="button" id="toggleMobileFormBtn" class="toggle-form-btn">${mobileFormOpen ? "− إخفاء نموذج الإضافة" : "+ إضافة فعل جديد"}</button>
+            <div class="form-panel ${mobile && !mobileFormOpen ? "collapsed-mobile" : ""}">
+              <input id="vInf" class="de-field" type="text" placeholder="المصدر (Infinitiv) مثال: entscheiden" />
+              <input id="vPrat" class="de-field" type="text" placeholder="Präteritum مثال: entschied" />
+              <input id="vPerf" class="de-field" type="text" placeholder="Perfekt مثال: hat entschieden" />
+              <input id="vAr" type="text" placeholder="المعنى بالعربية" />
+              <button id="addVerbBtn" class="primary-green" type="button">+ إضافة فعل</button>
+            </div>
+            <div class="search-box">
+              <input id="secSearch" type="text" value="${esc(searchTerm)}" placeholder="ابحث في الأفعال (${(st.verbs || []).length})..." />
+            </div>
+            ${filtered.length ? `
+              <div class="list-meta-bar">
+                <span>المعروض: ${pageItems.length} من ${filtered.length}</span>
+                ${mobile ? `<button type="button" id="toggleCompactBtn" class="compact-toggle-btn">${compactMobileCards ? "عرض التفاصيل" : "عرض مختصر"}</button>` : ""}
+              </div>
+            ` : ""}
+            ${pageItems.length ? pageItems.map(function (item) {
+              const isExp = expandedIds.has(item.id);
+              const fullForms = [item.inf, item.prat, item.perf].filter(Boolean).join(", ");
+              return `
+                <div class="item-card ${useCompact ? "compact-mode" : ""} ${isExp ? "expanded" : ""}">
+                  <div class="word-top card-header-clickable" data-toggle-card="${esc(item.id)}">
+                    <div class="de-main">${esc(item.inf)}</div>
+                    <button type="button" class="speak-btn" data-speak="${esc(item.inf)}" title="نطق الفعل">🔊 نطق</button>
+                  </div>
+                  <div class="ar-main">${esc(item.ar)}</div>
+                  <div class="card-details">
+                    <div class="example-de">Präteritum: ${esc(item.prat || "-")} | Perfekt: ${esc(item.perf || "-")}</div>
+                    <div class="card-actions">
+                      <div class="card-actions-left">
+                        <button type="button" class="speak-btn" data-speak="${esc(fullForms)}">🔊 نطق التصاريف</button>
+                      </div>
+                      <button class="del-btn" data-del="${esc(item.id)}" type="button">حذف</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("") : `<div class="small-note">لا توجد أفعال مطابقة.</div>`}
+            ${renderPaginationControls(filtered.length, pageSize)}
+          `;
+
+          document.getElementById("addVerbBtn").addEventListener("click", function () {
+            const inf = document.getElementById("vInf").value.trim();
+            const prat = document.getElementById("vPrat").value.trim();
+            const perf = document.getElementById("vPerf").value.trim();
+            const ar = document.getElementById("vAr").value.trim();
+            if (!inf || !ar) return;
+            addRecord("verbs", { id: String(Date.now()), inf, prat, perf, ar });
+          });
+
+          contentEl.querySelectorAll("[data-del]").forEach(function (btn) {
+            btn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              removeRecord("verbs", btn.dataset.del);
+            });
+          });
+
+          bindPaginationAndAudio(contentEl, filtered.length, pageSize);
+        } else if (currentSection === "conjugator") {
+          titleEl.textContent = "مصرّف الأفعال (5 أزمنة)";
+          contentEl.innerHTML = `
+            <div class="form-panel">
+              <input id="conjVerbInput" class="de-field" type="text" placeholder="اكتب الفعل بالألمانية (مثال: lernen, machen, gehen)" />
+              <select id="conjTenseSelect">
+                <option value="Präsens">Präsens</option>
+                <option value="Präteritum">Präteritum</option>
+                <option value="Perfekt">Perfekt</option>
+                <option value="Plusquamperfekt">Plusquamperfekt</option>
+                <option value="Futur I">Futur I</option>
+              </select>
+              <button id="runConjBtn" class="primary-green" type="button">تصريف الفعل</button>
+            </div>
+            <div id="conjResult"></div>
+          `;
+
+          const drawConj = function () {
+            const v = document.getElementById("conjVerbInput").value.trim();
+            const t = document.getElementById("conjTenseSelect").value;
+            const rows = conjugateVerb(v, t);
+            const resEl = document.getElementById("conjResult");
+            if (!rows.length) {
+              resEl.innerHTML = `<div class="small-note">أدخل فعلاً ألمانياً لعرض التصريف في 6 ضمائر.</div>`;
+              return;
+            }
+            resEl.innerHTML = `
+              <div class="item-card">
+                <div class="word-top">
+                  <div class="ar-main">${esc(v)} — ${esc(t)}</div>
+                  <button type="button" class="speak-btn" data-speak="${esc(v)}">🔊 نطق المصدر</button>
+                </div>
+                <div class="conj-grid">
+                  ${rows.map(function (r) {
+                    const phrase = r[0].split("/")[0] + " " + r[1];
+                    return `
+                      <div class="conj-row">
+                        <div><span class="pronoun">${esc(r[0])}</span> <span class="conj-form">${esc(r[1])}</span></div>
+                        <button type="button" class="speak-btn" data-speak="${esc(phrase)}">🔊</button>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+            resEl.querySelectorAll("[data-speak]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                speakGerman(btn.dataset.speak);
+              });
+            });
+          };
+
+          document.getElementById("runConjBtn").addEventListener("click", drawConj);
+          document.getElementById("conjTenseSelect").addEventListener("change", drawConj);
+        } else if (currentSection === "translator") {
+          titleEl.textContent = "المترجم الذكي الاحترافي";
+          contentEl.innerHTML = `
+            <div class="form-panel">
+              <div class="tr-controls-row">
+                <select id="trPair">
+                  <option value="de|ar" ${lastTranslated.pair === "de|ar" ? "selected" : ""}>الألمانية → العربية</option>
+                  <option value="ar|de" ${lastTranslated.pair === "ar|de" ? "selected" : ""}>العربية → الألمانية</option>
+                </select>
+                <button id="trSwapBtn" type="button" title="تبديل اللغة">⇄ تبديل</button>
+              </div>
+              <textarea id="trInput" rows="3" placeholder="اكتب الكلمة أو الفعل أو الجملة هنا...">${esc(lastTranslated.source)}</textarea>
+              <button id="trBtn" class="primary-green" type="button">ترجمة احترافية</button>
+            </div>
+            <div id="trOutput" class="item-card">
+              ${lastTranslated.translated
+                ? renderTranslatorResultHtml(lastTranslated)
+                : `<div class="small-note">ستظهر الترجمة الاحترافية هنا مع النطق والإضافة الذكية.</div>`}
+            </div>
+          `;
+
+          if (lastTranslated.translated) {
+            wireTranslatorResult(contentEl, lastTranslated);
+          }
+
+          document.getElementById("trSwapBtn").addEventListener("click", function () {
+            const pairEl = document.getElementById("trPair");
+            pairEl.value = pairEl.value === "de|ar" ? "ar|de" : "de|ar";
+            if (lastTranslated.translated) {
+              const inp = document.getElementById("trInput");
+              inp.value = lastTranslated.translated;
+            }
+          });
+
+          document.getElementById("trBtn").addEventListener("click", async function () {
+            const pair = document.getElementById("trPair").value;
+            const txt = document.getElementById("trInput").value.trim();
+            if (!txt) return;
+            const out = document.getElementById("trOutput");
+            out.innerHTML = `<div class="small-note">جاري الترجمة بدقة...</div>`;
+            const res = await translateSmart(txt, pair);
+            if (!res || !res.translated) {
+              out.innerHTML = `<div class="ar-main">تعذرت الترجمة حالياً، تأكد من الاتصال وحاول مجدداً.</div>`;
+              return;
+            }
+            lastTranslated = {
+              pair: pair,
+              source: txt,
+              translated: res.translated,
+              alternatives: res.alternatives || []
+            };
+            out.innerHTML = renderTranslatorResultHtml(lastTranslated);
+            wireTranslatorResult(contentEl, lastTranslated);
+          });
+        } else {
+          titleEl.textContent = "ملاحظات B2";
+          const filtered = (st.notes || []).filter(function (item) {
+            return !q || JSON.stringify(item).toLowerCase().includes(q);
+          });
+          const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+          if (currentPage > totalPages) currentPage = totalPages;
+          const startIdx = (currentPage - 1) * pageSize;
+          const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+          contentEl.innerHTML = `
+            <button type="button" id="toggleMobileFormBtn" class="toggle-form-btn">${mobileFormOpen ? "− إخفاء نموذج الإضافة" : "+ إضافة ملاحظة جديدة"}</button>
+            <div class="form-panel ${mobile && !mobileFormOpen ? "collapsed-mobile" : ""}">
+              <input id="nTitle" type="text" placeholder="عنوان الملاحظة" />
+              <textarea id="nBody" rows="3" placeholder="تفاصيل الملاحظة أو القاعدة"></textarea>
+              <button id="addNoteBtn" class="primary-green" type="button">+ إضافة ملاحظة</button>
+            </div>
+            <div class="search-box">
+              <input id="secSearch" type="text" value="${esc(searchTerm)}" placeholder="ابحث في الملاحظات (${(st.notes || []).length})..." />
+            </div>
+            ${pageItems.length ? pageItems.map(function (item) {
+              return `
+                <div class="item-card">
+                  <div class="ar-main">${esc(item.title)}</div>
+                  <div class="example-de" style="direction: rtl; text-align: right; color: var(--text); white-space: pre-line;">${esc(item.body)}</div>
+                  <div class="card-actions">
+                    <div class="card-actions-left"></div>
+                    <button class="del-btn" data-del="${esc(item.id)}" type="button">حذف</button>
+                  </div>
+                </div>
+              `;
+            }).join("") : `<div class="small-note">لا توجد ملاحظات بعد.</div>`}
+            ${renderPaginationControls(filtered.length, pageSize)}
+          `;
+
+          document.getElementById("addNoteBtn").addEventListener("click", function () {
+            const title = document.getElementById("nTitle").value.trim();
+            const body = document.getElementById("nBody").value.trim();
+            if (!title || !body) return;
+            addRecord("notes", { id: String(Date.now()), title, body });
+          });
+
+          contentEl.querySelectorAll("[data-del]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              removeRecord("notes", btn.dataset.del);
+            });
+          });
+
+          bindPaginationAndAudio(contentEl, filtered.length, pageSize);
+        }
+
+        attachCleanPaste(contentEl);
+
+        const searchEl = document.getElementById("secSearch");
+        if (searchEl) {
+          searchEl.addEventListener("input", function (e) {
+            const caret = e.target.selectionStart;
+            searchTerm = e.target.value || "";
+            currentPage = 1;
+            renderSection();
+            const nextSearch = document.getElementById("secSearch");
+            if (nextSearch) {
+              nextSearch.focus();
+              try { nextSearch.setSelectionRange(caret, caret); } catch (_) {}
+            }
+          });
+        }
+      }
+
+      function renderTranslatorResultHtml(trObj) {
+        const isArToDe = trObj.pair === "ar|de";
+        const germanText = isArToDe ? trObj.translated : trObj.source;
+        return `
+          <div class="tr-result-box">
+            <div class="word-top">
+              <div class="${isArToDe ? "de-main" : "ar-main"}" style="flex: 1;">${esc(trObj.translated)}</div>
+              <button type="button" class="speak-btn" data-speak="${esc(germanText)}">🔊 نطق بالألمانية</button>
+            </div>
+            ${trObj.alternatives && trObj.alternatives.length ? `
+              <div class="tr-alt-list">
+                <strong>معانٍ / بدائل إضافية:</strong> ${esc(trObj.alternatives.join(" • "))}
+              </div>
+            ` : ""}
+          </div>
+          <div id="trSaveSlot"></div>
+        `;
+      }
+
+      function wireTranslatorResult(container, trObj) {
+        container.querySelectorAll("[data-speak]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            speakGerman(btn.dataset.speak);
+          });
+        });
+        const slot = container.querySelector("#trSaveSlot");
+        if (slot) {
+          renderSaveToSectionBox(slot, trObj.pair, trObj.source, trObj.translated);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        setupPwa();
+        const savedRoom = localStorage.getItem("ahmad_b2_room_exact") || DEFAULT_ROOM;
+        const roomInput = document.getElementById("roomInput");
+        if (roomInput) {
+          roomInput.value = savedRoom;
+          attachCleanPaste(roomInput.parentElement);
+        }
+
+        applyThemeAndFont();
+
+        document.querySelectorAll("#desktopNavList .nav-item-btn, #mobileQuickTabs .mobile-tab-chip").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectSection(btn.dataset.sec);
+          });
+        });
+
+        document.getElementById("roomInput").addEventListener("change", function () {
+          searchTerm = "";
+          currentPage = 1;
+          if (autoCloudSync) {
+            runSync(false);
+          } else {
+            renderSection();
+            setStatus("محفوظ محلياً", true);
+          }
+        });
+
+        document.getElementById("syncBtn").addEventListener("click", function () {
+          runSync(false);
+        });
+
+        document.getElementById("autoSyncToggleBtn").addEventListener("click", function () {
+          autoCloudSync = !autoCloudSync;
+          localStorage.setItem("ahmad_b2_auto_cloud", String(autoCloudSync));
+          applyThemeAndFont();
+          if (autoCloudSync) {
+            runSync(false);
+          } else {
+            setStatus("محفوظ محلياً", true);
+          }
+        });
+
+        document.getElementById("fontMinusBtn").addEventListener("click", function () {
+          fontScale = Math.max(0.85, Number((fontScale - 0.05).toFixed(2)));
+          localStorage.setItem("ahmad_b2_font_scale", String(fontScale));
+          applyThemeAndFont();
+        });
+
+        document.getElementById("fontPlusBtn").addEventListener("click", function () {
+          fontScale = Math.min(1.35, Number((fontScale + 0.05).toFixed(2)));
+          localStorage.setItem("ahmad_b2_font_scale", String(fontScale));
+          applyThemeAndFont();
+        });
+
+        document.getElementById("themeToggleBtn").addEventListener("click", function () {
+          theme = theme === "dark" ? "light" : "dark";
+          localStorage.setItem("ahmad_b2_theme", theme);
+          applyThemeAndFont();
+        });
+
+        document.getElementById("printSectionBtn").addEventListener("click", function () {
+          window.print();
+        });
+
+        const fab = document.getElementById("scrollTopFab");
+        window.addEventListener("scroll", function () {
+          if (window.scrollY > 360) {
+            fab.classList.add("visible");
+          } else {
+            fab.classList.remove("visible");
+          }
+        }, { passive: true });
+
+        fab.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden && autoCloudSync) {
+            runSync(false);
+          }
+        });
+
+        window.addEventListener("online", function () {
+          if (autoCloudSync) {
+            runSync(false);
+          }
+        });
+
+        setInterval(function () {
+          if (!document.hidden && autoCloudSync) {
+            runSync(false);
+          }
+        }, 25000);
+
+        renderSection();
+        if (autoCloudSync) {
+          runSync(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
